@@ -1,11 +1,11 @@
 import { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 //dynamic metadata
 type Props = {
   params: Promise<{ noteId: string }>;
 };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export  async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { noteId } = await params;
   return {
     title: `Note Detail Page - ${noteId}`,
@@ -15,8 +15,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function Page({ params }: Props) {
   const { noteId } = await params;
+  const num = parseInt(noteId)
   if (parseInt(noteId) > 100) {
     notFound();
+  }
+  if (isNaN(num)) {
+    redirect("/notes");
   }
   return (
     <div className="flex flex-col m-20">
