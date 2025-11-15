@@ -1,0 +1,8 @@
+{
+  "a-file-icon-vscode.folderTheme": "classic",
+  "a-file-icon-vscode.folderColor": "#676e95",
+  "a-file-icon-vscode.activeIconPacks": [
+    "angular",
+    "rails"
+  ]
+}
