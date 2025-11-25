@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { usePathname } from "next/navigation";
+import {useState} from "react"
 export default function ProductLayout({
   children,
 }: {
@@ -12,8 +13,10 @@ export default function ProductLayout({
   console.log("Current Pathname:", pathname);
   function handleClick() {
     console.log("button clicked!");
-    router.push("/dashboard");
+    router.push("/dashboard")
   }
+
+  const [count, setCount] = useState(0);
   return (
     <>
       <ul className="flex gap-4 justify-between mx-10 my-3">
@@ -33,6 +36,12 @@ export default function ProductLayout({
           Go to Dashboard
         </button>
       </ul>
+      <div>
+        <button onClick={() => setCount (count + 1)}>
+          increment
+          <h3>Count : {count}</h3>
+        </button>
+      </div>
         {children}
     </>
   );
